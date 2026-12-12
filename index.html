@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YC RFS Reality Check</title>
+<style>
+*{box-sizing:border-box}
+body{background:#faf9f5;color:#212921;margin:auto;width:min(1120px,92%);font:16px/1.5 system-ui,sans-serif}
+header,nav,.tools,summary,.legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:2px solid;padding:22px 0}
+header strong:before{content:"";display:inline-block;width:19px;height:16px;background:repeating-linear-gradient(115deg,#cf491b 0 4px,transparent 4px 6px);margin-right:10px}
+a{color:#225642;text-underline-offset:3px}
+main{padding:44px 0 80px}
+h1{font:normal clamp(44px,6vw,82px)/1.05 Georgia,serif;letter-spacing:-.055em;margin:12px 0}
+p{max-width:760px;margin:10px 0 24px}
+small,.legend,output{font:13px/1.5 Consolas,monospace;color:#505a52}
+input,select,button{font:inherit;padding:12px;border:1px solid #9ea69d;background:white;border-radius:4px;color:inherit;min-width:0}
+input{flex:1 1 300px}
+button,summary,select{cursor:pointer}
+button{background:#204e3b;color:white;border-color:#204e3b}
+button:hover{background:#133326}
+details{border-top:1px solid #ccd0c7}
+summary{padding:17px 8px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:hover,details[open]{background:#efefe7}
+summary:after{content:"+";font:24px monospace}
+details[open]>summary:after{content:"−"}
+.name{flex:1;min-width:0;font-weight:600}
+.name small{display:block;font-weight:normal}
+.count{font:600 20px Consolas,monospace;width:36px;text-align:right}
+.bar{display:flex;width:24%;height:14px;background:#e2e3da}
+.bar i,.legend i{background:#86928a}
+i.same{background:#cb501c}i.later{background:#185941}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px}
+.legend{margin:20px 0 10px}
+output{margin-right:auto}
+article{padding:6px 22px 20px;overflow-wrap:anywhere}
+li{padding:10px 0;border-top:1px dotted #afb6ad}
+ul{padding:0;list-style:none}
+mark{background:#ffe2ae}
+@media(max-width:650px){.tools{gap:8px}.tools>*{flex:auto;max-width:100%}input{width:100%}.bar{display:none}summary{gap:7px}output{width:100%}article{padding:10px}}
+</style>
+<header><strong>RFS / Reality Check</strong><nav><a href="https://www.ycombinator.com/rfs">YC requests</a><a href="data/scorecard.csv" download>Download CSV</a></nav></header>
+<main>
+<small>INDEPENDENT INDEX / SUMMER 2024 TO WINTER 2027</small>
+<h1>Who’s already building it?</h1>
+<p>Compare 107 YC requests with 1,846 company pitches. Open a row to see the exact phrases behind each match. Winter 2027 is partial (29 public companies).</p>
+<details><summary>How to read the numbers</summary><article>
+Bars show candidate counts by company batch relative to the request edition, scaled to the largest total. Earlier companies can pivot. Even later matches don’t prove why YC invested. Broad topics pick up more noise. Zero means no phrase hit, not no competitors. Six blank pitches can’t match. Six requests lack a reliable pitch-based test and show N/A. Partner overlaps compare first names only, not investment decisions.
+<p>Snapshot: 12 Dec 2026. Requests collected with <a href="https://context.dev">Context.dev</a>. Company pitches and hiring flags via <a href="https://github.com/yc-oss/api">YC-OSS</a>.</p></article></details>
+<form class="tools" style="margin-top:24px">
+<input id="query" type="search" aria-label="Search or enter pitch" placeholder="Search requests, authors, companies or paste a pitch">
+<button id="audit">Check pitch</button>
+<select id="edition" aria-label="Edition"><option value="">All editions</option></select>
+<select id="range" aria-label="Match count"><option value="">All counts</option><option>Sparse (0–2)</option><option>Dense (20+)</option><option>Partner overlap</option><option>Unscored</option></select>
+<button type="reset">Reset</button>
+</form>
+<div class="legend"><output aria-live="polite">Loading…</output><span><i></i>Earlier</span><span><i class="same"></i>Same batch</span><span><i class="later"></i>Later</span></div>
+<section id="list"></section>
+</main>
+<script type="module" src="app.mjs"></script>
+</html>

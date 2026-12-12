@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+const load = name => JSON.parse(readFileSync(new URL(`./data/${name}.json`, import.meta.url)))
+const companies = load('companies')
+const requests = load('requests')
+assert.equal(new Set(companies.map(c=>c.id)).size,1846)
+assert.equal(new Set(requests.map(r=>r.title)).size,107)
+assert.equal(new Set(requests.map(r=>r.batch)).size,9)
+const {audit, score} = await import('./match.mjs')
+const rows = score(requests,companies)
+const air = rows.find(r=>r.title.includes('Air-Gapped'))
+assert(air.matches.some(c=>c.name==='BayMachines' && c.when==='Earlier'))
+assert(!air.matches.some(c=>c.name==='Starcloud'))
+assert.equal(audit(rows,'Air-gapped AI for banks')[0].title,air.title)
+assert.equal(audit(rows,'AI software').length,0)
+assert(rows.find(r=>r.title==='Datacenters').matches.some(c=>c.name==='Starcloud'))
+assert(rows.every(r=>r.matches.every(c=>c.evidence && c.url.startsWith('https://'))))
+console.log('Snapshot and match checks passed')
